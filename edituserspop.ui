@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EditUsersInfo</class>
+ <widget class="QDialog" name="EditUsersInfo">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>500</width>
+    <height>300</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>500</width>
+    <height>300</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>500</width>
+    <height>300</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>ویرایش کاربر</string>
+  </property>
+  <property name="layoutDirection">
+   <enum>Qt::LayoutDirection::RightToLeft</enum>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QDialog {
+        background-color: #1e1e2f;
+    }
+    QLabel {
+        font: 13px &quot;Segoe UI&quot;, &quot;Vazir&quot;;
+        color: #f0f0f0;
+    }
+    QLineEdit {
+        background-color: #2d2d3f;
+        border: 1px solid #5a5a70;
+        border-radius: 8px;
+        padding: 5px;
+        color: white;
+    }
+    QLineEdit:focus {
+        border: 1px solid #ffb347;
+    }
+    QCheckBox {
+        color: #f0f0f0;
+        spacing: 8px;
+        font: 13px &quot;Vazir&quot;;
+    }
+    QCheckBox::indicator {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        border: 1px solid #ffb347;
+        background-color: #2d2d3f;
+    }
+    QCheckBox::indicator:checked {
+        background-color: #ffb347;
+    }
+    QPushButton {
+        background-color: #ffb347;
+        border-radius: 8px;
+        padding: 6px 12px;
+        font: bold 13px &quot;Vazir&quot;;
+    }
+    QPushButton#deleteUserPop {
+        background-color: #c0392b;
+        color: white;
+    }
+    QPushButton#deleteUserPop:hover {
+        background-color: #e74c3c;
+    }
+    QDialogButtonBox QPushButton {
+        background-color: #3a3a4e;
+        color: #f0f0f0;
+    }
+    QDialogButtonBox QPushButton:hover {
+        background-color: #ffb347;
+        color: #1e1e2f;
+    }
+   </string>
+  </property>
+  <widget class="QDialogButtonBox" name="editUsersPopApplyBtn">
+   <property name="geometry">
+    <rect>
+     <x>300</x>
+     <y>250</y>
+     <width>200</width>
+     <height>32</height>
+    </rect>
+   </property>
+   <property name="cursor">
+    <cursorShape>PointingHandCursor</cursorShape>
+   </property>
+   <property name="standardButtons">
+    <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Save</set>
+   </property>
+   <property name="centerButtons">
+    <bool>true</bool>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="deleteUserPop">
+   <property name="geometry">
+    <rect>
+     <x>38</x>
+     <y>250</y>
+     <width>129</width>
+     <height>32</height>
+    </rect>
+   </property>
+   <property name="cursor">
+    <cursorShape>PointingHandCursor</cursorShape>
+   </property>
+   <property name="text">
+    <string>حذف کاربر</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="adminRoleCheckBox">
+   <property name="geometry">
+    <rect>
+     <x>350</x>
+     <y>150</y>
+     <width>131</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>مدیر</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="expertRoleCheckBox">
+   <property name="geometry">
+    <rect>
+     <x>350</x>
+     <y>180</y>
+     <width>131</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>کارشناس</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="clientRoleCheckBox">
+   <property name="geometry">
+    <rect>
+     <x>350</x>
+     <y>210</y>
+     <width>131</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>متقاضی</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="addressInfoPop">
+   <property name="geometry">
+    <rect>
+     <x>9</x>
+     <y>180</y>
+     <width>180</width>
+     <height>50</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="usernameInfoLablePop">
+   <property name="geometry">
+    <rect>
+     <x>320</x>
+     <y>80</y>
+     <width>170</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>نام کاربری</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="usernameInfoPop">
+   <property name="geometry">
+    <rect>
+     <x>240</x>
+     <y>110</y>
+     <width>250</width>
+     <height>34</height>
+    </rect>
+   </property>
+   <property name="readOnly">
+    <bool>true</bool>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="password1InfoPop">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>110</y>
+     <width>180</width>
+     <height>34</height>
+    </rect>
+   </property>
+   <property name="echoMode">
+    <enum>QLineEdit::EchoMode::PasswordEchoOnEdit</enum>
+   </property>
+  </widget>
+  <widget class="QLabel" name="addressInfoLablePop">
+   <property name="geometry">
+    <rect>
+     <x>89</x>
+     <y>150</y>
+     <width>100</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>نشانی</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="phoneNumberInfoPop">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>40</y>
+     <width>180</width>
+     <height>34</height>
+    </rect>
+   </property>
+   <property name="inputMask">
+    <string>00000000000</string>
+   </property>
+   <property name="maxLength">
+    <number>11</number>
+   </property>
+  </widget>
+  <widget class="QLabel" name="password1InfoLablePop">
+   <property name="geometry">
+    <rect>
+     <x>90</x>
+     <y>80</y>
+     <width>100</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>رمز عبور</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="phoneNumberInfoLablePop">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>9</y>
+     <width>120</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>تلفن همراه</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="fullNameInfoPop">
+   <property name="geometry">
+    <rect>
+     <x>240</x>
+     <y>40</y>
+     <width>250</width>
+     <height>34</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="fullNameInfoLablePop">
+   <property name="geometry">
+    <rect>
+     <x>280</x>
+     <y>10</y>
+     <width>210</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>نام و نام خانوادگی</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>editUsersPopApplyBtn</sender>
+   <signal>accepted()</signal>
+   <receiver>EditUsersInfo</receiver>
+   <slot>accept()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>editUsersPopApplyBtn</sender>
+   <signal>rejected()</signal>
+   <receiver>EditUsersInfo</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>
